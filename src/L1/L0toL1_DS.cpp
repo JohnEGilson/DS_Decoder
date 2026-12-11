@@ -372,7 +372,6 @@ int main( int argc, char* argv[] ) {
   int initial_EngVer; 
   for (const std::string& filename : files_in_directory) {
 
-    std::cout << filename << std::endl;
     std::string delimiters("_."); //two delimiters in typical json filename
     std::vector<std::string> token;
     boost::split(token, filename, boost::is_any_of(delimiters));
@@ -397,19 +396,15 @@ int main( int argc, char* argv[] ) {
 
 
   }
-  std::cout << "  Collected all GPS " << start_iter << std::endl;
+  //std::cout << "  Collected all GPS " << start_iter << std::endl;
 
 // Have now collectioned EngVer...open Engineering_template
   Dianame = ds_path + "/config/diagnostic_" + std::to_string(initial_EngVer) + ".json";
   Engname = ds_path + "/config/Engineering_Data_" + std::to_string(initial_EngVer) + ".json";
-  std::cout << Engname << std::endl;
-  std::cout << Dianame << std::endl;
   std::ifstream Diamiss(Dianame, std::ifstream::binary);
   Diamiss >> diagnostic_template; //json of diagnosticEng template (global)
-  std::cout << "finished template" << std::endl;
   std::ifstream Engmiss(Engname, std::ifstream::binary);
   Engmiss >> engineering_template; //json of Eng template (global)
-  std::cout << "finished template" << std::endl;
 
   for (const std::string& filename : files_in_directory) {
 //   	std::cout << "\n" << std::endl; 
@@ -1107,12 +1102,12 @@ void rewrite_json(std::string filename, const json &Doc_L0) { //sends in L0 json
 // FINISHED gathering of CONFIG
 //
 // write the updated json file
-    	std::cout << "Output: " << outFile << std::endl; 
         std::ofstream fout(outFile);
 
         fout << "{" << std::endl;
 	copyLine ( fout, "FILE_CREATION_DATE", "", Doc_L0 );  // as last field dont send in ","
         fout << "," << std::endl << "  \"FILE_UPDATE_DATE\": \"" << date_format(utcnow(),"yyyy-mm-ddTHH:MM:SSZ") << "\"";
+        fout << "," << std::endl << "  \"JSON_PROCESSING_LEVEL\": 1";
 	copyLine ( fout, "DECODER_VERSION", ",", Doc_L0 );
 	copyLine ( fout, "SCHEMA_VERSION", ",", Doc_L0 );
 	copyLine ( fout, "INTERNAL_ID_NUMBER", ",", Doc_L0 );
